@@ -1,0 +1,179 @@
+body {
+  margin: 0;
+  background: #0f0f14;
+  color: #eaeaf0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+#app {
+  padding: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ===== 曲情報 ===== */
+#song-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#jacket {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+#song-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+#artist-name {
+  font-size: 14px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* ===== 背景 ===== */
+#bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("jacket.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(40px) brightness(0.4);
+  transform: scale(1.1);
+  z-index: -1;
+}
+
+/* ===== 歌詞 ===== */
+#lyrics {
+  font-size: 20px;
+  line-height: 1.8;
+  padding-bottom: 120px;
+  filter: saturate(0.85);
+}
+
+.line {
+  opacity: 0.25;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.line.active {
+  opacity: 0.7;
+  transform: scale(0.98);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ===== コントロール全体 ===== */
+#controls {
+  position: fixed;
+  bottom: 30px;
+  left: 20px;
+  right: 20px;
+  color: #ccc;
+}
+
+/* ===== 時間表示 ===== */
+#timeRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+/* ===== スライダー（見た目と操作分離） ===== */
+.slider-wrap {
+  position: relative;
+  height: 30px; /* タップ判定は広い */
+}
+
+#slider {
+  position: absolute;
+  inset: 0;
+  opacity: 0; /* 透明で操作だけ担当 */
+  z-index: 2;
+}
+
+.slider-visual {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px; /* 見た目は細く */
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.3);
+  z-index: 1;
+}
+
+.slider-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--progress, 0%);
+  background: var(--progress-color, white);
+  border-radius: 2px;
+  transition: background 0.3s, box-shadow 0.3s; /* 色と光の変化を滑らかに */
+  box-shadow: 0 0 10px rgba(255,255,255,0); /* 光のエフェクト */
+}
+
+/* ===== 再生ボタンエリア ===== */
+#playerButtons {
+  position: relative;
+  width: 80px;      /* ボタンサイズと同じ */
+  height: 80px;
+  margin: 24px auto 0; /* 上余白 + 中央揃え */
+}
+
+/* ボタン自体は絶対配置で重ねる */
+#playerButtons button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+#playerButtons button:active {
+  transform: scale(0.95);
+}
+
+/* ===== 再生ボタン（▶） ===== */
+.play::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-left: 26px solid white;
+  margin: 0 auto; /* 中央揃え */
+}
+
+/* ===== 停止ボタン（⏸） ===== */
+.pause::before,
+.pause::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 28px;
+  background: white;
+  margin: 0 4px;
+}
+
+#pauseBtn {
+  display: none;
+}
